@@ -870,6 +870,10 @@
 
         function copyText(text, successMsg) {
             if (!text || text.trim() === '') { showToast(i18n[currentLang].empty); return; }
+            // Игра не принимает квадратные скобки: убираем символы [ и ] из текста.
+            // Действует для ВСЕХ копирований (списки зданий, альянсы, поиск),
+            // поэтому даже если в данных появятся записи вида [KYU]Ник, в игре скобок не будет.
+            text = String(text).replace(/[\[\]]/g, '');
             try {
                 if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
