@@ -305,14 +305,14 @@
         function setLocalData(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
 
         const firebaseConfig = {
-            apiKey: "AIzaSyAbRvZKKkBV5YAONloqBNpn-MyuaKQwbd8",
-            authDomain: "pns-techno.firebaseapp.com",
-            databaseURL: "https://pns-techno-default-rtdb.europe-west1.firebasedatabase.app",
-            projectId: "pns-techno",
-            storageBucket: "pns-techno.firebasestorage.app",
-            messagingSenderId: "109007752558",
-            appId: "1:109007752558:web:506f4f096263da6ca0457f",
-            measurementId: "G-VWE71FS0KY"
+            apiKey: "AIzaSyDgABOH9X844cw6pQ9-uQnzgPMWTcMBBbE",
+            authDomain: "pns-techno1.firebaseapp.com",
+            databaseURL: "https://pns-techno1-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "pns-techno1",
+            storageBucket: "pns-techno1.firebasestorage.app",
+            messagingSenderId: "303573566530",
+            appId: "1:303573566530:web:2f55e5396605acd3c9d9db",
+            measurementId: "G-XQZNWETZ86"
         };
 
         let db = null, auth = null, useFirebase = false;
@@ -388,9 +388,11 @@
             }).join('\n');
         }
 
+        // Сайт 934 работает со СВОИМ проектом Firebase (pns-techno1, ветка pns_data):
+        // списки полностью независимы от основного сайта (проект pns-techno).
         function loadData() {
             try {
-                const localDataStr = getLocalData('pns_data');
+                const localDataStr = getLocalData('pns934_data');
                 if (localDataStr) appData = validateData(JSON.parse(localDataStr));
                 onDataLoaded();
 
@@ -399,7 +401,7 @@
                         const data = snapshot.val();
                         appData = validateData(data);
                         if (!data) saveData();
-                        setLocalData('pns_data', JSON.stringify(appData));
+                        setLocalData('pns934_data', JSON.stringify(appData));
                         onDataLoaded();
                     }, (error) => { console.error("Нет доступа к Firebase:", error); });
                 }
@@ -429,7 +431,7 @@
             try {
                 appData = validateData(appData);
                 if (useFirebase) db.ref('pns_data').set(appData);
-                else setLocalData('pns_data', JSON.stringify(appData));
+                else setLocalData('pns934_data', JSON.stringify(appData));
             } catch(e) { console.error("Save error:", e); }
         }
 
